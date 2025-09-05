@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Education Hero Section</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+  <style>
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+
+  <!-- Background image -->
+  <div class="absolute inset-0 -z-10">
+    <img src="your-background.jpg" alt="Background" class="w-full h-full object-cover opacity-30" />
+  </div>
+
+  <!-- Particle graph -->
+  <div id="tsparticles" class="absolute inset-0 -z-0"></div>
+
+  <!-- Navbar -->
+  <nav class="relative z-20 flex justify-between items-center px-6 lg:px-16 py-4 bg-white/70 backdrop-blur-md shadow-sm">
+    <div class="text-2xl font-bold text-purple-600">AI Learn</div>
+    <div class="space-x-4">
+      <a href="#login" class="text-gray-700 hover:text-purple-600">Log in</a>
+      <a href="#signup" class="px-4 py-2 bg-purple-600 text-white rounded-lg shadow hover:bg-purple-700">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 container mx-auto px-6 lg:px-16 py-24 flex flex-col lg:flex-row items-center">
+    <!-- Left text content -->
+    <div id="hero-text" class="fade-in max-w-xl space-y-6">
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+        Unlock AI’s Potential in <span class="text-purple-600">Education & IT</span>
+      </h1>
+      <p class="text-lg text-gray-700">
+        Learn how to integrate AI into teaching, healthcare, and technology to stay ahead in your career.
+      </p>
+      <div class="space-x-4">
+        <a href="#courses" class="px-6 py-3 bg-purple-600 text-white rounded-xl shadow-lg hover:bg-purple-700">Start Learning</a>
+        <a href="#plans" class="px-6 py-3 border border-purple-600 text-purple-600 rounded-xl hover:bg-purple-50">View Plans</a>
+      </div>
+    </div>
+
+    <!-- Right hero illustration -->
+    <div id="hero-img" class="fade-in mt-12 lg:mt-0 lg:ml-16 relative flex-shrink-0">
+      <img src="robot.png" alt="AI Robot Teacher" class="w-[420px] mx-auto drop-shadow-2xl float relative z-10" />
+    </div>
+  </section>
+
+  <!-- Fade-in + Particles Init -->
+  <script>
+    // Fade-in animation
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".fade-in").forEach((el, i) => {
+        setTimeout(() => el.classList.add("show"), i * 300);
+      });
+    });
+
+    // tsparticles (network graph effect)
+    tsParticles.load("tsparticles", {
+      background: { color: "transparent" },
+      particles: {
+        number: { value: 80 },
+        color: { value: "#7e22ce" }, // purple nodes
+        shape: { type: "circle" },
+        opacity: { value: 0.6 },
+        size: { value: 3 },
+        move: { enable: true, speed: 1 },
+        links: {
+          enable: true,
+          distance: 150,
+          color: "#9333ea",
+          opacity: 0.4,
+          width: 1
+        }
+      },
+      interactivity: {
+        events: { onHover: { enable: true, mode: "grab" } },
+        modes: { grab: { distance: 200, links: { opacity: 0.8 } } }
+      }
+    });
+  </script>
+</body>
+</html>
